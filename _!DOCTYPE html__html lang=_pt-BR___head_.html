@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PrevFogo - Monitoramento Comunitário de Riscos de Incêndio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body { font-family: 'Inter', sans-serif; }
+
+</style></head><body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+
+
+<header class="bg-orange-600 text-white shadow-md">
+
+<div class="container mx-auto px-4 py-4 flex justify-between items-center">
+
+<div class="flex items-center space-x-2">
+
+<span class="text-2xl">🔥</span>
+
+<span class="text-xl font-bold tracking-tight">PrevFogo</span>
+
+</div>
+
+<span class="bg-orange-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+
+Monitoramento Comunitário
+
+</span>
+
+</div>
+
+</header>
+
+
+
+<main class="container mx-auto px-4 py-8 flex-grow grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+
+<div class="lg:col-span-2 space-y-8">
+
+
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+<h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+
+📊 Nível de Risco Atual da Região
+
+</h2>
+
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+
+<div id="status-container" class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-center md:col-span-1">
+
+<span class="text-xs font-bold text-amber-700 uppercase">Risco Calculado</span>
+
+<div id="risco-nivel" class="text-2xl font-black text-amber-600 mt-1">MODERADO</div>
+
+</div>
+
+
+<div class="md:col-span-2 grid grid-cols-2 gap-4">
+
+<div class="bg-slate-50 p-3 rounded-lg">
+
+<span class="text-xs text-slate-500 block">Umidade do Ar</span>
+
+<div class="flex items-baseline gap-1">
+
+<input type="number" id="input-umidade" value="35" min="0" max="100" class="w-16 font-bold text-xl text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none focus:border-orange-500">
+
+<span class="text-sm font-semibold text-slate-600">%</span>
+
+</div>
+
+</div>
+
+<div class="bg-slate-50 p-3 rounded-lg">
+
+<span class="text-xs text-slate-500 block">Velocidade do Vento</span>
+
+<div class="flex items-baseline gap-1">
+
+<input type="number" id="input-vento" value="22" min="0" max="120" class="w-16 font-bold text-xl text-slate-800 bg-transparent border-b border-slate-300 focus:outline-none focus:border-orange-500">
+
+<span class="text-sm font-semibold text-slate-600">km/h</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="text-xs text-slate-400 mt-4 italic">* Altere os valores de umidade e vento acima para simular o recálculo automático do risco.</p>
+
+</section>
+
+
+
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+
+<div class="flex justify-between items-center mb-4">
+
+<h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+
+🗺️ Mapa de Focos em Tempo Real
+
+</h2>
+
+<span class="flex items-center gap-1.5 text-xs text-green-600 font-medium">
+
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Alertas Ativos
+
+</span>
+
+</div>
+
+
+<div class="bg-slate-900 rounded-xl h-64 p-4 relative overflow-hidden flex flex-col justify-between text-white">
+
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+
+<div class="absolute top-1/4 left-1/3 flex flex-col items-center">
+
+<span class="animate-bounce text-xl">🏡</span>
+
+<span class="text-[10px] bg-slate-800/80 px-1 rounded">Faz. Primavera</span>
+
+</div>
+
+<div class="absolute bottom-1/3 right-1/4 flex flex-col items-center">
+
+<span class="animate-bounce text-xl">🏡</span>
+
+<span class="text-[10px] bg-slate-800/80 px-1 rounded">Sítio Recreio</span>
+
+</div>
+
+
+
+<div id="mapa-focos-dinamicos" class="absolute inset-0 pointer-events-none"></div>
+
+
+
+<div class="z-10 text-xs text-slate-400 bg-slate-950/60 p-2 rounded max-w-xs backdrop-blur-xs">
+
+📍 Grade de geolocalização comunitária ativa. Vizinhos em um raio de 15km recebem notificações instantâneas.
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+
+<div class="space-y-8">
+
+
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-red-100 ring-2 ring-red-500/10">
+
+<h2 class="text-lg font-bold text-red-600 mb-2 flex items-center gap-2">
+
+🚨 Reportar Foco de Fumaça
+
+</h2>
+
+<p class="text-xs text-slate-500 mb-4">
+
+Identificou fumaça ou fogo? Avise a comunidade imediatamente para conter o avanço.
+
+</p>
+
+<form id="form-reportar" class="space-y-4">
+                    <div>
+                        <label for="localizacao" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Localização aproximada</label>
+                        <input type="text" id="localizacao" placeholder="Ex: Perto da figueira grande, km 4" required 
+                            class="w-full text-sm px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:border-orange-500 bg-slate-50">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Intensidade Visual</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:bg-slate-50 block">
+                                <input type="radio" name="intensidade" value="Fumaça Leve" checked class="sr-only peer">
+                                <span class="text-xs font-medium text-slate-600 peer-checked:text-orange-600 block">⚪ Leve</span>
+                            </label>
+                            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:bg-slate-50 block">
+                                <input type="radio" name="intensidade" value="Fumaça Densa" class="sr-only peer">
+                                <span class="text-xs font-medium text-slate-600 peer-checked:text-orange-600 block">💨 Densa</span>
+                            </label>
+                            <label class="border border-slate-200 rounded-lg p-2 text-center cursor-pointer hover:bg-slate-50 block">
+                                <input type="radio" name="intensidade" value="Fogo Visível" class="sr-only peer">
+                                <span class="text-xs font-medium text-slate-600 peer-checked:text-red-600 block">🔥 Fogo</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold text-sm py-2.5 px-4 rounded-lg transition shadow-xs cursor-pointer">
+                        Enviar Alerta Comunitário
+                    </button>
+                </form>
+            </section>
+
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="text-sm font-bold text-slate-900 mb-3 uppercase tracking-wider text-xs text-slate-500">
+                    🔔 Últimos Alertas Recebidos
+                </h3>
+                <div id="lista-alertas" class="space-y-3 max-h-60 overflow-y-auto pr-1">
+                    <div class="p-3 bg-red-50 border-l-4 border-red-500 rounded-r-lg text-xs">
+                        <div class="flex justify-between font-bold text-red-800 mb-0.5">
+                            <span>🔥 Fogo Visível</span>
+                            <span>Agora mesmo</span>
+                        </div>
+                        <p class="text-red-700 font-medium">Mata nativa fundos da Faz. Primavera</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 border-l-4 border-amber-500 rounded-r-lg text-xs">
+                        <div class="flex justify-between font-bold text-amber-800 mb-0.5">
+                            <span>💨 Fumaça Densa</span>
+                            <span>Há 45 min</span>
+                        </div>
+                        <p class="text-amber-700 font-medium font-medium">Próximo ao Sítio Recreio (Acostamento)</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs border-t border-slate-800 mt-8">
+        <p>© 2026 PrevFogo Coletivo - Gestão e Prevenção Comunitária de Incêndios.</p>
+    </footer>
+
+    <script>
+        // Elementos DOM
+        const inputUmidade = document.getElementById('input-umidade');
+        const inputVento = document.getElementById('input-vento');
+        const riscoNivel = document.getElementById('risco-nivel');
+        const statusContainer = document.getElementById('status-container');
+        const formReportar = document.getElementById('form-reportar');
+        const listaAlertas = document.getElementById('lista-alertas');
+        const mapaDinamico = document.getElementById('mapa-focos-dinamicos');
+
+        // Lógica de cálculo de risco dinâmica
+        function calcularRisco() {
+            const umidade = parseFloat(inputUmidade.value) || 0;
+            const vento = parseFloat(inputVento.value) || 0;
+
+            let nivel = "BAIXO";
+            let estilosContainer = "bg-green-50 border-green-200 text-green-700";
+            let estilosTexto = "text-green-600";
+
+            // Regras simples para simulação de risco
+            if (umidade < 20 || vento > 40) {
+                nivel = "CRÍTICO";
+                estilosContainer = "bg-red-50 border-red-200 text-red-700 animate-pulse";
+                estilosTexto = "text-red-600";
+            } else if (umidade < 30 || vento > 25) {
+                nivel = "ALTO";
+                estilosContainer = "bg-orange-50 border-orange-200 text-orange-700";
+                estilosTexto = "text-orange-600";
+            } else if (umidade < 45 || vento > 15) {
+                nivel = "MODERADO";
+                estilosContainer = "bg-amber-50 border-amber-200 text-amber-700";
+                estilosTexto = "text-amber-600";
+            }
+
+            // Atualiza interface
+            statusContainer.className = `p-4 rounded-xl text-center md:col-span-1 ${estilosContainer}`;
+            riscoNivel.className = `text-2xl font-black mt-1 ${estilosTexto}`;
+            riscoNivel.textContent = nivel;
+        }
+
+        inputUmidade.addEventListener('input', calcularRisco);
+        inputVento.addEventListener('input', calcularRisco);
+
+        // Envio de alerta fictício com feedback no mapa e lista
+        formReportar.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const local = document.getElementById('localizacao').value;
+            const intensidade = document.querySelector('input[name="intensidade"]:checked').value;
+            
+            // Ícone correspondente
+            let icone = "⚪";
+            let corLista = "bg-slate-50 border-slate-500 text-slate-800";
+            if(intensidade.includes("Densa")) { icone = "💨"; corLista = "bg-amber-50 border-amber-500 text-amber-800"; }
+            if(intensidade.includes("Fogo")) { icone = "🔥"; corLista = "bg-red-50 border-red-500 text-red-800"; }
+
+            // 1. Adicionar à lista de alertas recentes
+            const novoAlerta = document.createElement('div');
+            novoAlerta.className = `p-3 border-l-4 rounded-r-lg text-xs ${corLista} animate-fade-in`;
+            novoAlerta.innerHTML = `
+                <div class="flex justify-between font-bold mb-0.5">
+                    <span>${icone} ${intensidade}</span>
+                    <span>Agora</span>
+                </div>
+                <p class="font-medium">${local}</p>
+            `;
+            listaAlertas.insertBefore(novoAlerta, listaAlertas.firstChild);
+
+            // 2. Plotar ponto aleatório no mini mapa simulado
+            const randomTop = Math.floor(Math.random() * 60) + 20; // Evita as bordas extremas
+            const randomLeft = Math.floor(Math.random() * 60) + 20;
+            
+            const novoPontoMapa = document.createElement('div');
+            novoPontoMapa.className = "absolute flex flex-col items-center";
+            novoPontoMapa.style.top = `${randomTop}%`;
+            novoPontoMapa.style.left = `${randomLeft}%`;
+            novoPontoMapa.innerHTML = `
+                <span class="animate-bounce text-xl">${icone}</span>
+                <span class="text-[9px] bg-red-600 text-white px-1 rounded whitespace-nowrap">Novo Foco</span>
+            `;
+            mapaDinamico.appendChild(novoPontoMapa);
+
+            // Reseta o formulário
+            formReportar.reset();
+        });
+    </script>
+</body>
+</html>
